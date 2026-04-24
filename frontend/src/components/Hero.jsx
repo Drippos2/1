@@ -9,7 +9,7 @@ const HERO_IMAGES = [
   "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/2qjpdhxy_3.jpg",
 ];
 
-const SLIDE_MS = 260; // 0.26s — rýchly prepínač, filmový flicker
+const SLIDE_MS = 3500; // 3.5s — pohodlné na pozeranie, no nie nudné
 
 export default function Hero({ onBookClick }) {
   const { tr } = useLang();
@@ -43,7 +43,7 @@ export default function Hero({ onBookClick }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.12, ease: "linear" }}
+            transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
             data-testid={`hero-slide-${idx}`}
           />
         </AnimatePresence>
