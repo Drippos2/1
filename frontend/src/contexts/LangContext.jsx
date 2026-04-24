@@ -7,8 +7,7 @@ export function LangProvider({ children }) {
   const [lang, setLang] = useState(() => {
     const saved = localStorage.getItem("ps_lang");
     if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
-    const nav = (navigator.language || "sk").slice(0, 2);
-    return SUPPORTED_LANGS.includes(nav) ? nav : "sk";
+    return "sk";
   });
 
   useEffect(() => {
