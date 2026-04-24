@@ -1,56 +1,56 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { useLang } from "@/contexts/LangContext";
 
+const HERO_IMAGES = [
+  "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/vd8gtsuh_1.jpg",
+  "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/8964vn4n_2.jpg",
+  "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/2qjpdhxy_3.jpg",
+];
+
+const SLIDE_MS = 260; // 0.26s — rýchly prepínač, filmový flicker
+
 export default function Hero({ onBookClick }) {
   const { tr } = useLang();
-  return (
-    <section id="top" className="relative min-h-screen hero-bg grain flex items-end">
-      {/* Layered mountain silhouettes */}
-      <svg
-        viewBox="0 0 1440 600"
-        preserveAspectRatio="none"
-        className="peaks"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="p1" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#1a2029" />
-            <stop offset="100%" stopColor="#0a0d10" />
-          </linearGradient>
-          <linearGradient id="p2" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#242c37" />
-            <stop offset="100%" stopColor="#12171d" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 420 L 160 260 L 260 340 L 420 180 L 560 320 L 700 240 L 840 360 L 1000 220 L 1160 340 L 1280 260 L 1440 380 L 1440 600 L 0 600 Z"
-          fill="url(#p2)"
-        />
-        <path
-          d="M0 500 L 180 380 L 340 460 L 520 360 L 700 450 L 880 380 L 1060 470 L 1240 400 L 1440 480 L 1440 600 L 0 600 Z"
-          fill="url(#p1)"
-        />
-        <path
-          d="M0 540 L 220 480 L 460 520 L 700 470 L 940 520 L 1180 475 L 1440 540 L 1440 600 L 0 600 Z"
-          fill="#0a0d10"
-        />
-      </svg>
+  const [idx, setIdx] = useState(0);
 
-      {/* Star speckle */}
-      <div className="absolute inset-0 pointer-events-none opacity-70">
-        {[...Array(40)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-[2px] h-[2px] rounded-full bg-white"
-            style={{
-              left: `${(i * 37) % 100}%`,
-              top: `${(i * 53) % 60}%`,
-              opacity: 0.2 + ((i * 13) % 80) / 200,
-            }}
+  // Preload all images so the loop is smooth from the first cycle
+  useEffect(() => {
+    HERO_IMAGES.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setIdx((i) => (i + 1) % HERO_IMAGES.length);
+    }, SLIDE_MS);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <section id="top" className="relative min-h-screen grain flex items-end overflow-hidden bg-[#070a0d]">
+      {/* Rotating photo stack */}
+      <div className="absolute inset-0">
+        <AnimatePresence>
+          <motion.img
+            key={idx}
+            src={HERO_IMAGES[idx]}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.12, ease: "linear" }}
+            data-testid={`hero-slide-${idx}`}
           />
-        ))}
+        </AnimatePresence>
+        {/* Dark readability overlays */}
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-[#070a0d]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#070a0d]/70 via-transparent to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto w-full px-6 md:px-10 pb-24 md:pb-36 pt-36">
@@ -61,12 +61,12 @@ export default function Hero({ onBookClick }) {
         >
           <div className="overline mb-6" data-testid="hero-overline">{tr("hero.overline")}</div>
           <h1 className="font-display font-light text-5xl sm:text-6xl lg:text-8xl leading-[0.95] tracking-tight max-w-5xl">
-            <span className="block text-white">{tr("hero.title1")}</span>
+            <span className="block text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]">{tr("hero.title1")}</span>
             <span className="block shimmer italic" data-testid="hero-title">
               {tr("hero.title2")}
             </span>
           </h1>
-          <p className="mt-8 max-w-xl text-white/70 text-base md:text-lg leading-relaxed">
+          <p className="mt-8 max-w-xl text-white/80 text-base md:text-lg leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
             {tr("hero.subtitle")}
           </p>
 
@@ -86,7 +86,7 @@ export default function Hero({ onBookClick }) {
 
         <motion.a
           href="#about"
-          className="absolute left-6 md:left-10 bottom-8 flex items-center gap-3 text-xs tracking-[0.25em] text-white/50 hover:text-white transition-colors"
+          className="absolute left-6 md:left-10 bottom-8 flex items-center gap-3 text-xs tracking-[0.25em] text-white/70 hover:text-white transition-colors"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
@@ -100,7 +100,7 @@ export default function Hero({ onBookClick }) {
           </motion.span>
         </motion.a>
 
-        <div className="absolute right-6 md:right-10 bottom-8 hidden md:flex flex-col items-end gap-1 text-xs tracking-[0.2em] text-white/40">
+        <div className="absolute right-6 md:right-10 bottom-8 hidden md:flex flex-col items-end gap-1 text-xs tracking-[0.2em] text-white/60">
           <div>49.0680°N / 20.0500°E</div>
           <div>1355 M.A.S.L</div>
         </div>
