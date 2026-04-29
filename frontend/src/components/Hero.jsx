@@ -1,55 +1,29 @@
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 import { ArrowDown, MapPin } from "lucide-react";
 import { useLang } from "@/contexts/LangContext";
 
-const HERO_IMAGES = [
-  "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/wnn6gm19_IMG_6789.jpg",
-  "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/vd8gtsuh_1.jpg",
-  "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/8964vn4n_2.jpg",
-];
-
-const SLIDE_MS = 3500;
+const HERO_IMAGE =
+  "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/wnn6gm19_IMG_6789.jpg";
 
 export default function Hero({ onBookClick }) {
   const { tr } = useLang();
-  const [idx, setIdx] = useState(0);
-
-  useEffect(() => {
-    HERO_IMAGES.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, []);
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      setIdx((i) => (i + 1) % HERO_IMAGES.length);
-    }, SLIDE_MS);
-    return () => clearInterval(t);
-  }, []);
 
   return (
     <section
       id="top"
       className="relative min-h-screen flex items-end overflow-hidden bg-white"
     >
-      {/* Image stack */}
       <div className="absolute inset-0">
-        <AnimatePresence>
-          <motion.img
-            key={idx}
-            src={HERO_IMAGES[idx]}
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover hero-photo"
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
-            data-testid={`hero-slide-${idx}`}
-          />
-        </AnimatePresence>
-        {/* Soft white wash on the left for text readability */}
+        <motion.img
+          src={HERO_IMAGE}
+          alt="Vysoké Tatry — Tatranská Štrba"
+          className="absolute inset-0 w-full h-full object-cover hero-photo"
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.4, ease: [0.2, 0.8, 0.2, 1] }}
+          data-testid="hero-image"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-white/10" />
       </div>
@@ -85,7 +59,6 @@ export default function Hero({ onBookClick }) {
             </a>
           </div>
 
-          {/* Trust strip */}
           <div className="mt-12 flex flex-wrap items-center gap-8 text-sm text-slate-500">
             <div>
               <div className="font-display text-slate-900 text-xl font-semibold">★★★</div>
@@ -103,21 +76,6 @@ export default function Hero({ onBookClick }) {
             </div>
           </div>
         </motion.div>
-
-        {/* Slide dots */}
-        <div className="absolute right-6 md:right-10 bottom-10 flex gap-2">
-          {HERO_IMAGES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setIdx(i)}
-              data-testid={`hero-dot-${i}`}
-              className={`h-1.5 rounded-full transition-all ${
-                i === idx ? "w-8 bg-[color:var(--accent)]" : "w-3 bg-slate-300"
-              }`}
-              aria-label={`Slide ${i + 1}`}
-            />
-          ))}
-        </div>
 
         <a
           href="#about"
