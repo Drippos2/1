@@ -11,7 +11,7 @@ export default function About() {
   const { tr } = useLang();
   const stats = tr("about.stats");
   return (
-    <section id="about" className="section relative bg-[var(--bg-dark)]">
+    <section id="about" className="section bg-white">
       <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
         <motion.div
           className="lg:col-span-5 lg:sticky lg:top-28"
@@ -21,7 +21,7 @@ export default function About() {
           variants={fade}
         >
           <div className="overline mb-6">{tr("about.overline")}</div>
-          <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+          <h2 className="font-display font-semibold text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
             {tr("about.title")}
           </h2>
         </motion.div>
@@ -33,21 +33,21 @@ export default function About() {
           viewport={{ once: true, amount: 0.3 }}
           variants={fade}
         >
-          <p className="text-white/70 text-lg md:text-xl leading-relaxed max-w-2xl">
+          <p className="text-slate-600 text-lg md:text-xl leading-relaxed max-w-2xl">
             {tr("about.body")}
           </p>
 
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 border border-white/10">
+          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
             {(Array.isArray(stats) ? stats : []).map((s, i) => (
               <div
                 key={i}
                 data-testid={`about-stat-${i}`}
-                className="bg-[var(--bg-dark)] p-6 md:p-8"
+                className="surface-card p-6"
               >
-                <div className="font-display text-3xl md:text-4xl text-[color:var(--primary)] tracking-tight">
+                <div className="font-display text-3xl md:text-4xl text-slate-900 tracking-tight font-semibold">
                   {s.value}
                 </div>
-                <div className="mt-2 text-xs tracking-[0.2em] uppercase text-white/50">
+                <div className="mt-2 text-xs tracking-[0.18em] uppercase text-slate-500">
                   {s.label}
                 </div>
               </div>

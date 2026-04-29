@@ -13,16 +13,16 @@ export default function Reviews() {
   }, []);
 
   return (
-    <section id="reviews" className="section bg-[#070a0d]">
+    <section id="reviews" className="section bg-[color:var(--bg-soft)]">
       <div className="max-w-[1400px] mx-auto">
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="overline mb-5">{tr("reviews.overline")}</div>
-          <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+          <h2 className="font-display font-semibold text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
             {tr("reviews.title")}
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-5">
           {reviews.map((rev, i) => (
             <motion.div
               key={rev.id || i}
@@ -31,20 +31,24 @@ export default function Reviews() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="glass-dark p-8 md:p-10 flex flex-col gap-6 min-h-[320px]"
+              className="surface-card p-7 md:p-8 flex flex-col gap-5 min-h-[300px]"
             >
-              <Quote className="text-[color:var(--primary)]" size={28} />
-              <p className="text-white/80 leading-relaxed text-base md:text-lg flex-1">
+              <Quote className="text-[color:var(--accent)]" size={28} />
+              <p className="text-slate-700 leading-relaxed text-base flex-1">
                 {rev[`text_${lang}`] || rev.text_sk}
               </p>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="font-display text-lg">{rev.name}</div>
-                  <div className="text-white/50 text-xs mt-1">{rev.country}</div>
+                  <div className="font-display font-semibold text-slate-900">{rev.name}</div>
+                  <div className="text-slate-500 text-xs mt-0.5">{rev.country}</div>
                 </div>
                 <div className="flex gap-0.5">
                   {[...Array(rev.rating || 5)].map((_, s) => (
-                    <Star key={s} size={14} className="fill-[color:var(--primary)] text-[color:var(--primary)]" />
+                    <Star
+                      key={s}
+                      size={14}
+                      className="fill-[color:var(--accent)] text-[color:var(--accent)]"
+                    />
                   ))}
                 </div>
               </div>

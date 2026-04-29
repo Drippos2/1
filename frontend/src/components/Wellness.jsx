@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Flame, Droplets, Waves, Sparkles } from "lucide-react";
+import { Flame, Droplets, Waves, Sparkles, ArrowRight } from "lucide-react";
 import { useLang } from "@/contexts/LangContext";
 
 const ICONS = [Flame, Droplets, Waves, Sparkles];
@@ -9,50 +9,42 @@ export default function Wellness({ onBookClick }) {
   const { tr } = useLang();
   const items = tr("wellness.items");
   return (
-    <section id="wellness" className="section relative overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src="https://static.prod-images.emergentagent.com/jobs/e43b77f6-51b2-49e2-9989-e4ce4fceb8db/images/07f00b7b4c15e4b94be7580fb48376e59442360ce13c71e8d57e81b6469c2fc9.png"
-          alt=""
-          className="w-full h-full object-cover opacity-55"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070a0d] via-[#070a0d]/70 to-transparent" />
-      </div>
-
-      <div className="max-w-[1400px] mx-auto relative z-10 grid lg:grid-cols-12 gap-10">
+    <section id="wellness" className="section bg-white">
+      <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12 items-start">
         <motion.div
-          className="lg:col-span-6"
+          className="lg:col-span-5"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <div className="overline mb-6">{tr("wellness.overline")}</div>
-          <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+          <div className="overline mb-5">{tr("wellness.overline")}</div>
+          <h2 className="font-display font-semibold text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
             {tr("wellness.title")}
           </h2>
-          <p className="mt-6 text-white/70 text-base md:text-lg max-w-lg">
+          <p className="mt-6 text-slate-600 text-base md:text-lg max-w-md">
             {tr("wellness.subtitle")}
           </p>
 
-          <div className="mt-10 flex items-baseline gap-4">
-            <div className="font-display text-[color:var(--primary)] text-4xl md:text-5xl">
+          <div className="mt-10 surface-card p-6 inline-block">
+            <div className="overline mb-2">price</div>
+            <div className="font-display text-[color:var(--accent)] text-3xl md:text-4xl font-semibold">
               {tr("wellness.price")}
             </div>
+            <div className="mt-1 text-slate-500 text-sm">{tr("wellness.note")}</div>
           </div>
-          <div className="mt-2 text-white/50 text-sm">{tr("wellness.note")}</div>
 
           <button
             data-testid="wellness-book-btn"
             onClick={onBookClick}
-            className="btn-primary mt-10"
+            className="btn-primary mt-8"
           >
-            {tr("nav.book")} →
+            {tr("nav.book")} <ArrowRight size={16} />
           </button>
         </motion.div>
 
         <motion.div
-          className="lg:col-span-6 grid grid-cols-2 gap-px bg-white/10 border border-white/10"
+          className="lg:col-span-7 grid grid-cols-2 gap-4"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -64,12 +56,16 @@ export default function Wellness({ onBookClick }) {
               <div
                 key={i}
                 data-testid={`wellness-item-${i}`}
-                className="glass-dark p-6 md:p-8 min-h-[180px] flex flex-col justify-between group transition-colors hover:bg-white/[0.03]"
+                className="surface-card p-6 md:p-7 min-h-[180px] flex flex-col justify-between group"
               >
-                <Icon size={22} className="text-[color:var(--primary)]" />
+                <div className="w-11 h-11 rounded-xl bg-[color:var(--accent-soft)] flex items-center justify-center text-[color:var(--accent)]">
+                  <Icon size={20} />
+                </div>
                 <div>
-                  <div className="font-display text-xl md:text-2xl tracking-tight">{it.t}</div>
-                  <div className="mt-2 text-white/60 text-sm">{it.d}</div>
+                  <div className="font-display text-lg md:text-xl font-semibold tracking-tight text-slate-900">
+                    {it.t}
+                  </div>
+                  <div className="mt-1.5 text-slate-500 text-sm">{it.d}</div>
                 </div>
               </div>
             );

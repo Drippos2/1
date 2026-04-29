@@ -20,7 +20,7 @@ export default function Navigation({ onBookClick }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 30);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -29,27 +29,29 @@ export default function Navigation({ onBookClick }) {
     <header
       data-testid="site-nav"
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass-dark border-b border-white/10" : "bg-transparent"
+        scrolled ? "glass-nav" : "bg-transparent"
       }`}
     >
       <div className="max-w-[1400px] mx-auto flex items-center justify-between px-6 md:px-10 h-16 md:h-20">
         <a href="#top" data-testid="brand-logo" className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-sm border border-[color:var(--primary)] flex items-center justify-center text-[color:var(--primary)] font-display text-sm">
+          <div className="w-9 h-9 rounded-xl bg-[color:var(--accent)] text-white flex items-center justify-center font-display text-sm font-semibold">
             PŠ
           </div>
           <div className="hidden sm:block">
-            <div className="font-display text-base tracking-tight leading-none">Penzión Štrba</div>
-            <div className="text-[10px] tracking-[0.3em] text-white/50 mt-1">★★★ • TATRY</div>
+            <div className="font-display text-base font-semibold text-slate-900 leading-none">
+              Penzión Štrba
+            </div>
+            <div className="text-[10px] tracking-[0.3em] text-slate-500 mt-1.5">★★★ • TATRY</div>
           </div>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-7 text-sm text-white/80">
+        <nav className="hidden lg:flex items-center gap-7 text-sm text-slate-600">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
               data-testid={`nav-${l.key.split(".")[1]}`}
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               {tr(l.key)}
             </a>
@@ -61,20 +63,20 @@ export default function Navigation({ onBookClick }) {
           <button
             data-testid="nav-book-btn"
             onClick={onBookClick}
-            className="btn-primary hidden md:inline-block !py-2.5 !px-5 text-sm"
+            className="btn-primary hidden md:inline-flex !py-2.5 !px-5 text-sm"
           >
             {tr("nav.book")}
           </button>
           <Link
             to="/admin/login"
             data-testid="nav-admin-link"
-            className="hidden md:inline-block text-xs tracking-[0.2em] text-white/50 hover:text-white transition-colors"
+            className="hidden md:inline-block text-xs tracking-[0.2em] text-slate-400 hover:text-slate-700 transition-colors"
           >
             {tr("nav.admin")}
           </Link>
           <button
             data-testid="nav-mobile-toggle"
-            className="lg:hidden text-white"
+            className="lg:hidden text-slate-700"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -84,8 +86,8 @@ export default function Navigation({ onBookClick }) {
       </div>
 
       {open && (
-        <div data-testid="nav-mobile-menu" className="lg:hidden glass-dark border-t border-white/10">
-          <div className="px-6 py-6 flex flex-col gap-4 text-white/80">
+        <div data-testid="nav-mobile-menu" className="lg:hidden glass-nav border-t border-slate-200">
+          <div className="px-6 py-6 flex flex-col gap-4 text-slate-700">
             {links.map((l) => (
               <a
                 key={l.href}
@@ -103,11 +105,11 @@ export default function Navigation({ onBookClick }) {
                 setOpen(false);
                 onBookClick?.();
               }}
-              className="btn-primary text-sm mt-2"
+              className="btn-primary text-sm mt-2 justify-center"
             >
               {tr("nav.book")}
             </button>
-            <Link to="/admin/login" className="text-xs tracking-[0.2em] text-white/50 mt-2">
+            <Link to="/admin/login" className="text-xs tracking-[0.2em] text-slate-400 mt-2">
               {tr("nav.admin")}
             </Link>
           </div>

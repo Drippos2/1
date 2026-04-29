@@ -32,26 +32,28 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-dark)] text-white px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[color:var(--bg-soft)] text-slate-900 px-4">
       <div className="absolute top-6 right-6">
         <LanguageSwitcher />
       </div>
       <form
         onSubmit={submit}
         data-testid="admin-login-form"
-        className="w-full max-w-md glass-dark p-8 md:p-10"
+        className="w-full max-w-md surface-card p-8 md:p-10"
       >
-        <Lock className="text-[color:var(--primary)] mb-6" />
+        <div className="w-12 h-12 rounded-xl bg-[color:var(--accent-soft)] flex items-center justify-center text-[color:var(--accent)] mb-6">
+          <Lock size={20} />
+        </div>
         <div className="overline mb-3">PENZIÓN ŠTRBA</div>
-        <h1 className="font-display text-3xl tracking-tight">{tr("admin.login")}</h1>
-        <p className="mt-2 text-white/55 text-sm">admin@penzion-strba.sk</p>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">{tr("admin.login")}</h1>
+        <p className="mt-2 text-slate-500 text-sm">admin@penzion-strba.sk</p>
 
         <div className="mt-8 space-y-4">
           <div>
             <label className="overline block mb-2">{tr("admin.email")}</label>
             <input
               type="email"
-              className="input-dark"
+              className="input-light"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -62,7 +64,7 @@ export default function AdminLogin() {
             <label className="overline block mb-2">{tr("admin.password")}</label>
             <input
               type="password"
-              className="input-dark"
+              className="input-light"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -75,7 +77,7 @@ export default function AdminLogin() {
           disabled={loading}
           type="submit"
           data-testid="admin-login-btn"
-          className="btn-primary w-full mt-8 disabled:opacity-60"
+          className="btn-primary w-full justify-center mt-8 disabled:opacity-60"
         >
           {loading ? "..." : tr("admin.signIn")}
         </button>

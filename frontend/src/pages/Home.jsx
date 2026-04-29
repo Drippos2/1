@@ -28,7 +28,7 @@ export default function Home() {
   };
 
   return (
-    <div className="App bg-[var(--bg-dark)] text-white min-h-screen">
+    <div className="App bg-white text-slate-700 min-h-screen">
       <Navigation onBookClick={() => openBooking(null)} />
       <Hero onBookClick={() => openBooking(null)} />
       <About />

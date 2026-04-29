@@ -18,7 +18,7 @@ function App() {
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<AdminDashboard />} />
           </Routes>
-          <Toaster theme="dark" position="top-right" richColors />
+          <Toaster theme="light" position="top-right" richColors />
         </BrowserRouter>
       </AuthProvider>
     </LangProvider>

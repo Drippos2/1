@@ -86,34 +86,31 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
         exit={{ opacity: 0 }}
       >
         <div
-          className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+          className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
           onClick={onClose}
           data-testid="booking-overlay"
         />
         <motion.div
-          className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#0d1115] border border-white/10 rounded-sm"
+          className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200"
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 30, opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
           data-testid="booking-dialog"
         >
-          {/* Header */}
-          <div className="sticky top-0 z-10 bg-[#0d1115]/95 backdrop-blur-lg border-b border-white/10 p-5 md:p-7 flex items-start justify-between">
+          <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-lg border-b border-slate-200 p-5 md:p-7 flex items-start justify-between rounded-t-2xl">
             <div>
               <div className="overline mb-1.5">
                 {!done ? `${tr("booking.step")} ${step} ${tr("booking.of")} 3` : ""}
               </div>
-              <h3 className="font-display text-2xl md:text-3xl tracking-tight">
+              <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
                 {done ? tr("booking.thanks") : tr("booking.title")}
               </h3>
-              {!done && (
-                <p className="mt-1 text-white/55 text-sm max-w-lg">{tr("booking.subtitle")}</p>
-              )}
+              {!done && <p className="mt-1 text-slate-500 text-sm max-w-lg">{tr("booking.subtitle")}</p>}
             </div>
             <button
               onClick={onClose}
-              className="text-white/60 hover:text-white p-1"
+              className="text-slate-400 hover:text-slate-700 p-1"
               data-testid="booking-close-btn"
               aria-label="Close"
             >
@@ -123,10 +120,10 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
 
           {done ? (
             <div className="p-8 md:p-12 text-center">
-              <div className="w-14 h-14 rounded-full bg-[color:var(--primary)] text-black mx-auto flex items-center justify-center">
+              <div className="w-14 h-14 rounded-full bg-[color:var(--accent)] text-white mx-auto flex items-center justify-center">
                 <Check size={28} />
               </div>
-              <p className="mt-6 text-white/75 text-base md:text-lg max-w-md mx-auto">
+              <p className="mt-6 text-slate-600 text-base md:text-lg max-w-md mx-auto">
                 {tr("booking.thanksBody")}
               </p>
               <button onClick={onClose} className="btn-primary mt-8" data-testid="booking-done-close">
@@ -135,13 +132,12 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
             </div>
           ) : (
             <div className="p-5 md:p-8">
-              {/* Step progress */}
               <div className="flex gap-2 mb-6">
                 {[1, 2, 3].map((n) => (
                   <div
                     key={n}
-                    className={`h-1 flex-1 ${
-                      n <= step ? "bg-[color:var(--primary)]" : "bg-white/10"
+                    className={`h-1 rounded-full flex-1 transition-colors ${
+                      n <= step ? "bg-[color:var(--accent)]" : "bg-slate-200"
                     }`}
                   />
                 ))}
@@ -160,20 +156,20 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
                             key={r.id}
                             data-testid={`booking-room-${r.id}`}
                             onClick={() => setRoomId(r.id)}
-                            className={`w-full text-left p-4 border transition-all ${
+                            className={`w-full text-left p-4 rounded-xl border transition-all ${
                               selected
-                                ? "border-[color:var(--primary)] bg-[color:var(--primary)]/5"
-                                : "border-white/15 hover:border-white/35"
+                                ? "border-[color:var(--accent)] bg-[color:var(--accent-soft)]/40"
+                                : "border-slate-200 hover:border-slate-300"
                             }`}
                           >
                             <div className="flex items-center justify-between">
-                              <div className="font-display text-base md:text-lg">{name}</div>
-                              <div className="text-[color:var(--primary)] font-display text-sm">
+                              <div className="font-display font-semibold text-slate-900">{name}</div>
+                              <div className="text-[color:var(--accent)] font-display font-semibold text-sm">
                                 €{r.price_per_night}
-                                <span className="text-white/50 text-xs ml-1">{tr("rooms.night")}</span>
+                                <span className="text-slate-400 text-xs ml-1 font-normal">{tr("rooms.night")}</span>
                               </div>
                             </div>
-                            <div className="mt-1 text-xs text-white/50">
+                            <div className="mt-1 text-xs text-slate-500">
                               {tr("rooms.guests")}: {r.capacity}
                             </div>
                           </button>
@@ -184,40 +180,25 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
 
                   <div>
                     <label className="overline mb-3 block">{tr("booking.chooseDates")}</label>
-                    <div className="bg-white/[0.03] border border-white/10 rounded-sm p-2 flex justify-center" data-testid="booking-calendar">
+                    <div
+                      className="bg-white border border-slate-200 rounded-xl p-2 flex justify-center"
+                      data-testid="booking-calendar"
+                    >
                       <DayPicker
                         mode="range"
                         selected={range}
                         onSelect={setRange}
                         numberOfMonths={1}
                         disabled={{ before: new Date() }}
-                        classNames={{
-                          caption_label: "text-white font-display",
-                          head_cell: "text-white/50 text-[10px] uppercase tracking-wider",
-                          day: "text-white/80 hover:bg-white/10 rounded-sm",
-                          day_selected: "!bg-[color:var(--primary)] !text-black",
-                          day_range_middle: "!bg-[color:var(--primary)]/30 !text-white",
-                          day_today: "text-[color:var(--primary)]",
-                          nav_button: "text-white hover:bg-white/10",
-                        }}
                       />
                     </div>
                     <div className="mt-3 flex justify-between text-sm">
-                      <div>
-                        <div className="text-white/50 text-xs">{tr("booking.checkin")}</div>
-                        <div className="font-display">{range.from ? range.from.toLocaleDateString() : "—"}</div>
-                      </div>
-                      <div>
-                        <div className="text-white/50 text-xs">{tr("booking.checkout")}</div>
-                        <div className="font-display">{range.to ? range.to.toLocaleDateString() : "—"}</div>
-                      </div>
-                      <div>
-                        <div className="text-white/50 text-xs">{tr("booking.nights")}</div>
-                        <div className="font-display">{nights}</div>
-                      </div>
+                      <Mini label={tr("booking.checkin")} value={range.from?.toLocaleDateString()} />
+                      <Mini label={tr("booking.checkout")} value={range.to?.toLocaleDateString()} />
+                      <Mini label={tr("booking.nights")} value={nights} />
                     </div>
                     {nights === 1 && (
-                      <div className="mt-2 text-xs text-[color:var(--primary)]/80">
+                      <div className="mt-2 text-xs text-[color:var(--accent)]">
                         min. 2 nights (1-night fee: €5 / person applies)
                       </div>
                     )}
@@ -234,30 +215,20 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
                     <Counter value={children} onChange={setChildren} min={0} max={4} testid="children" />
                   </div>
                   <div className="space-y-4">
-                    <CheckboxRow
-                      checked={wellness}
-                      onChange={setWellness}
-                      label={tr("booking.wellness")}
-                      testid="wellness"
-                    />
-                    <CheckboxRow
-                      checked={halfBoard}
-                      onChange={setHalfBoard}
-                      label={tr("booking.halfBoard")}
-                      testid="halfboard"
-                    />
+                    <CheckboxRow checked={wellness} onChange={setWellness} label={tr("booking.wellness")} testid="wellness" />
+                    <CheckboxRow checked={halfBoard} onChange={setHalfBoard} label={tr("booking.halfBoard")} testid="halfboard" />
 
-                    <div className="mt-8 p-5 border border-white/10 bg-white/[0.02]">
+                    <div className="mt-6 p-5 rounded-xl border border-slate-200 bg-[color:var(--bg-soft)]">
                       <div className="overline mb-3">{tr("booking.summary")}</div>
                       <SummaryRow label={tr("booking.room")} value={selectedRoom?.[`name_${lang}`]} />
                       <SummaryRow label={tr("booking.nights")} value={nights} />
                       <SummaryRow label={tr("booking.adults")} value={adults} />
                       <SummaryRow label={tr("booking.children")} value={children} />
-                      <div className="mt-4 pt-4 border-t border-white/10 flex items-end justify-between">
-                        <div className="text-white/60 text-xs tracking-[0.15em] uppercase">
+                      <div className="mt-4 pt-4 border-t border-slate-200 flex items-end justify-between">
+                        <div className="text-slate-500 text-xs tracking-[0.15em] uppercase">
                           {tr("booking.total")}
                         </div>
-                        <div className="font-display text-2xl text-[color:var(--primary)]">
+                        <div className="font-display text-2xl font-semibold text-[color:var(--accent)]">
                           €{total.toFixed(2)}
                         </div>
                       </div>
@@ -276,14 +247,14 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
                     <div>
                       <label className="overline mb-2 block">{tr("booking.notes")}</label>
                       <textarea
-                        className="input-dark min-h-[90px]"
+                        className="input-light min-h-[90px]"
                         value={contact.notes}
                         onChange={(e) => setContact({ ...contact, notes: e.target.value })}
                         data-testid="booking-notes"
                       />
                     </div>
                   </div>
-                  <div className="p-5 border border-white/10 bg-white/[0.02] h-fit">
+                  <div className="p-5 rounded-xl border border-slate-200 bg-[color:var(--bg-soft)] h-fit">
                     <div className="overline mb-3">{tr("booking.summary")}</div>
                     <SummaryRow label={tr("booking.room")} value={selectedRoom?.[`name_${lang}`]} />
                     <SummaryRow label={tr("booking.checkin")} value={range.from?.toLocaleDateString()} />
@@ -293,11 +264,11 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
                     <SummaryRow label={tr("booking.children")} value={children} />
                     <SummaryRow label={tr("booking.wellness")} value={wellness ? "✓" : "—"} />
                     <SummaryRow label={tr("booking.halfBoard")} value={halfBoard ? "✓" : "—"} />
-                    <div className="mt-4 pt-4 border-t border-white/10 flex items-end justify-between">
-                      <div className="text-white/60 text-xs tracking-[0.15em] uppercase">
+                    <div className="mt-4 pt-4 border-t border-slate-200 flex items-end justify-between">
+                      <div className="text-slate-500 text-xs tracking-[0.15em] uppercase">
                         {tr("booking.total")}
                       </div>
-                      <div className="font-display text-2xl text-[color:var(--primary)]">
+                      <div className="font-display text-2xl font-semibold text-[color:var(--accent)]">
                         €{total.toFixed(2)}
                       </div>
                     </div>
@@ -305,13 +276,12 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
                 </div>
               )}
 
-              {/* Nav buttons */}
-              <div className="mt-10 flex items-center justify-between">
+              <div className="mt-8 flex items-center justify-between">
                 <button
                   onClick={() => setStep((s) => Math.max(1, s - 1))}
                   disabled={step === 1}
                   data-testid="booking-back-btn"
-                  className="btn-outline disabled:opacity-40 text-sm flex items-center gap-2"
+                  className="btn-outline disabled:opacity-40 text-sm"
                 >
                   <ChevronLeft size={16} /> {tr("booking.back")}
                 </button>
@@ -321,7 +291,7 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
                     onClick={() => setStep((s) => s + 1)}
                     disabled={(step === 1 && !canProceed1) || (step === 2 && !canProceed2)}
                     data-testid="booking-next-btn"
-                    className="btn-primary disabled:opacity-50 text-sm flex items-center gap-2"
+                    className="btn-primary disabled:opacity-50 text-sm"
                   >
                     {tr("booking.next")} <ChevronRight size={16} />
                   </button>
@@ -347,18 +317,23 @@ export default function BookingDialog({ open, onClose, rooms, initialRoomId }) {
 
 function Counter({ value, onChange, min = 0, max = 10, testid }) {
   return (
-    <div className="inline-flex items-center border border-white/15 rounded-sm" data-testid={`counter-${testid}`}>
+    <div
+      className="inline-flex items-center border border-slate-200 rounded-xl bg-white"
+      data-testid={`counter-${testid}`}
+    >
       <button
         onClick={() => onChange(Math.max(min, value - 1))}
-        className="px-4 py-3 text-white/70 hover:text-white hover:bg-white/5"
+        className="px-4 py-3 text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-l-xl"
         data-testid={`counter-${testid}-minus`}
       >
         −
       </button>
-      <div className="px-6 py-3 font-display text-lg min-w-[60px] text-center">{value}</div>
+      <div className="px-6 py-3 font-display font-semibold text-lg min-w-[60px] text-center text-slate-900">
+        {value}
+      </div>
       <button
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="px-4 py-3 text-white/70 hover:text-white hover:bg-white/5"
+        className="px-4 py-3 text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-r-xl"
         data-testid={`counter-${testid}-plus`}
       >
         +
@@ -373,14 +348,14 @@ function CheckboxRow({ checked, onChange, label, testid }) {
       <button
         type="button"
         onClick={() => onChange(!checked)}
-        className={`mt-0.5 w-5 h-5 border flex items-center justify-center transition ${
-          checked ? "bg-[color:var(--primary)] border-[color:var(--primary)]" : "border-white/30"
+        className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center transition ${
+          checked ? "bg-[color:var(--accent)] border-[color:var(--accent)]" : "border-slate-300"
         }`}
         data-testid={`checkbox-${testid}`}
       >
-        {checked && <Check size={14} className="text-black" />}
+        {checked && <Check size={14} className="text-white" />}
       </button>
-      <span className="text-sm text-white/80">{label}</span>
+      <span className="text-sm text-slate-700">{label}</span>
     </label>
   );
 }
@@ -390,7 +365,7 @@ function InputRow({ label, value, onChange, type = "text", testid }) {
     <div>
       <label className="overline mb-2 block">{label}</label>
       <input
-        className="input-dark"
+        className="input-light"
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -404,8 +379,17 @@ function InputRow({ label, value, onChange, type = "text", testid }) {
 function SummaryRow({ label, value }) {
   return (
     <div className="flex justify-between py-1.5 text-sm">
-      <span className="text-white/55">{label}</span>
-      <span className="text-white/90 text-right max-w-[60%] truncate">{value ?? "—"}</span>
+      <span className="text-slate-500">{label}</span>
+      <span className="text-slate-900 text-right max-w-[60%] truncate">{value ?? "—"}</span>
+    </div>
+  );
+}
+
+function Mini({ label, value }) {
+  return (
+    <div>
+      <div className="text-slate-500 text-xs">{label}</div>
+      <div className="font-display font-semibold text-slate-900">{value || "—"}</div>
     </div>
   );
 }
