@@ -75,7 +75,7 @@ export default function Hero({ onBookClick }) {
             <span className="block">{tr("hero.title1")}</span>
             <span className="block text-[color:var(--accent)]">{tr("hero.title2")}</span>
           </h1>
-          <p className="mt-7 max-w-xl text-slate-600 text-base md:text-lg leading-relaxed">
+          <p className="mt-7 max-w-xl text-slate-700 text-base md:text-lg leading-relaxed font-bold">
             {tr("hero.subtitle")}
           </p>
 
