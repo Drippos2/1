@@ -69,26 +69,59 @@ export default function Location() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-12 surface-card p-6 md:p-8 flex flex-wrap gap-6 items-center justify-between">
-          <div className="flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[color:var(--accent-soft)] flex items-center justify-center text-[color:var(--accent)] shrink-0">
-              <MapPin size={20} />
+        <div className="mt-12 grid lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 surface-card p-6 md:p-8 flex flex-col justify-center">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-[color:var(--accent-soft)] flex items-center justify-center text-[color:var(--accent)] shrink-0">
+                <MapPin size={20} />
+              </div>
+              <div>
+                <div className="overline mb-1">Adresa</div>
+                <div className="font-display text-2xl font-semibold text-slate-900">Horská 1130/31</div>
+                <div className="text-slate-500 mt-1">059 41 Tatranská Štrba, Slovensko</div>
+              </div>
             </div>
-            <div>
-              <div className="overline mb-1">Adresa</div>
-              <div className="font-display text-xl font-semibold text-slate-900">Horská 1130/31</div>
-              <div className="text-slate-500 text-sm">059 41 Tatranská Štrba, Slovensko</div>
+            <div className="mt-6 pt-6 border-t border-slate-200 grid grid-cols-3 gap-4 text-sm">
+              <div>
+                <div className="text-xs tracking-wider uppercase text-slate-400 mb-1">Auto</div>
+                <div className="font-display font-semibold text-slate-900">5 min</div>
+                <div className="text-xs text-slate-500">diaľnica</div>
+              </div>
+              <div>
+                <div className="text-xs tracking-wider uppercase text-slate-400 mb-1">Vlak</div>
+                <div className="font-display font-semibold text-slate-900">10 min</div>
+                <div className="text-xs text-slate-500">pešo</div>
+              </div>
+              <div>
+                <div className="text-xs tracking-wider uppercase text-slate-400 mb-1">Bus</div>
+                <div className="font-display font-semibold text-slate-900">5 min</div>
+                <div className="text-xs text-slate-500">zastávka</div>
+              </div>
             </div>
+            <a
+              data-testid="location-map-link"
+              href="https://maps.google.com/?q=Horská+1130/31,+Tatranská+Štrba"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-outline text-sm mt-6 self-start"
+            >
+              Otvoriť v Google Maps <ExternalLink size={14} />
+            </a>
           </div>
-          <a
-            data-testid="location-map-link"
-            href="https://maps.google.com/?q=Horská+1130/31,+Tatranská+Štrba"
-            target="_blank"
-            rel="noreferrer"
-            className="btn-outline text-sm"
-          >
-            Google Maps <ExternalLink size={14} />
-          </a>
+
+          <div className="lg:col-span-7 rounded-[12px] overflow-hidden border border-slate-200 surface-card !p-0">
+            <iframe
+              data-testid="location-map-embed"
+              title="Penzión Štrba — Google Maps"
+              src="https://www.google.com/maps?q=Horsk%C3%A1+1130%2F31%2C+059+41+Tatransk%C3%A1+%C5%A0trba&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0, minHeight: 380, display: "block" }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </div>
       </div>
     </section>
