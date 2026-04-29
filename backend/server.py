@@ -68,7 +68,7 @@ ROOM_TYPES = [
         "description_en": "Modern double room with views of the Tatra mountains. Comfortable accommodation for couples.",
         "description_de": "Modernes Doppelzimmer mit Blick auf die Hohe Tatra. Komfortable Unterkunft für Paare.",
         "capacity": 2,
-        "price_per_night": 79,
+        "price_per_night": 59,
         "total_units": 9,
         "amenities": ["LED TV", "WiFi / LAN", "Vlastná kúpeľňa", "Šatník", "Uteráky a kozmetika"],
         "image": "https://images.unsplash.com/photo-1776763255122-3d35e32aee64",

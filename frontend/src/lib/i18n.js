@@ -6,6 +6,7 @@ export const dict = {
       about: "O nás",
       rooms: "Izby",
       wellness: "Wellness",
+      audiences: "Pobyty",
       services: "Služby",
       location: "Lokalita",
       reviews: "Recenzie",
@@ -14,13 +15,18 @@ export const dict = {
       admin: "Admin",
     },
     hero: {
-      overline: "Vysoké Tatry — Tatranská Štrba",
+      overline: "Ubytovanie 8 km od Štrbského Plesa s wellness",
       title1: "Pokoj hôr.",
-      title2: "Luxus v každom detaile.",
+      title2: "8 km od Štrbského Plesa.",
       subtitle:
-        "Penzión Štrba *** — celoročný únik 8 km od Štrbského plesa. 30 nadštandardných izieb, privátny wellness a reštaurácia s výhľadom.",
+        "Penzión Štrba *** — celoročné ubytovanie 8 km od Štrbského Plesa s privátnym wellness, reštauráciou a bezplatným parkovaním. 30 izieb v srdci Vysokých Tatier.",
       cta: "Rezervovať teraz",
       ctaSecondary: "Spoznať penzión",
+      priceTag: "od 59 €/noc",
+      priceTagLabel: "Pobyty",
+      stars: "3 hviezdičky",
+      parking: "Bezplatné parkovanie",
+      kmTag: "8 km od Štrbského Plesa",
     },
     about: {
       overline: "O penzióne",
@@ -37,7 +43,7 @@ export const dict = {
       overline: "Izby",
       title: "Ticho. Svetlo. Výhľad na hory.",
       subtitle:
-        "Každá izba je navrhnutá ako osobný útok. Prírodné materiály, mäkké tkaniny a technológie, ktoré nerušia.",
+        "Každá izba je navrhnutá ako osobný útok. Prírodné materiály, mäkké tkaniny a technológie, ktoré nerušia. 8 km od Štrbského Plesa.",
       from: "od",
       night: "/ noc",
       guests: "Kapacita",
@@ -47,7 +53,7 @@ export const dict = {
       overline: "Wellness",
       title: "Privátny wellness. Len pre vás.",
       subtitle:
-        "Oddýchnite si v atmosfére sviečok, RGB svetla a jemného tepla. Naša wellness zóna je rezervovaná výhradne pre jedného hosťa v čase vstupu.",
+        "Oddýchnite si v atmosfére sviečok, RGB svetla a jemného tepla. Wellness 8 km od Štrbského Plesa, rezervovaný výhradne pre jedného hosťa v čase vstupu.",
       items: [
         { t: "Infra sauna", d: "40 – 65 °C • regenerácia svalov" },
         { t: "Vírivá vaňa", d: "RGB osvetlenie • chromoterapia" },
@@ -59,7 +65,7 @@ export const dict = {
     },
     services: {
       overline: "Služby a vybavenie",
-      title: "Vybavenie, ktoré premyslí zážitok za vás.",
+      title: "Vybavenie 8 km od Štrbského Plesa, ktoré premyslí zážitok za vás.",
       items: [
         { t: "Reštaurácia & Pizzeria", d: "Denne 15:00 – 23:00" },
         { t: "Raňajkový bufet", d: "07:30 – 09:00 v cene" },
@@ -84,7 +90,7 @@ export const dict = {
     },
     reviews: {
       overline: "Recenzie",
-      title: "Čo o nás hovoria hostia.",
+      title: "Čo o nás hovoria hostia 8 km od Štrbského Plesa.",
     },
     cta: {
       overline: "Vaša horská pauza",
@@ -157,21 +163,62 @@ export const dict = {
       markCancelled: "Zrušiť",
       delete: "Vymazať",
     },
+    audiences: {
+      overline: "Pre koho je penzión",
+      title: "Ubytovanie 8 km od Štrbského Plesa, šité na mieru.",
+      cards: [
+        {
+          tag: "Pre rodiny",
+          title: "Bezpečný horský pobyt s deťmi.",
+          body: "Detský kútik, izby s prístelkou, pingpong, TRX a deti do 6 rokov zdarma. 8 km od Štrbského Plesa — výlety, člnkovanie a aquaparky na dosah.",
+          bullets: ["Deti do 6 rokov zdarma", "Detská postieľka 15 €/noc", "Detský kútik a TRX", "Bezpečné parkovisko"],
+        },
+        {
+          tag: "Pre skupiny",
+          title: "Firmy, školy, oslavy.",
+          body: "Školiaca miestnosť až pre 40 osôb, salónik, individuálne cenové ponuky pre teambuildingy, lyžiarske kurzy a rodinné oslavy.",
+          bullets: ["Školiaca miestnosť 40 osôb", "Coffee break a catering", "Individuálne ceny", "Bezplatné parkovanie"],
+        },
+        {
+          tag: "Wellness pobyty",
+          title: "Pobyt + sauna + vírivka.",
+          body: "Privátny wellness od 30 €/hod, perličkový kúpeľ, infra sauna a chromoterapia. Zľavy na lyžiarske strediská a aquaparky pre hostí.",
+          bullets: ["Privátny wellness", "Polpenzia 10 €/os/noc", "Zľavy do aquaparkov", "Min. 2 noci"],
+        },
+      ],
+      cta: "Spýtať sa na pobyt",
+    },
+    trust: {
+      stars: "3 hviezdičky",
+      starsSub: "Klasifikovaný penzión",
+      km: "8 km",
+      kmSub: "od Štrbského Plesa",
+      parking: "Zdarma",
+      parkingSub: "Parkovanie pre hostí",
+      year: "365 dní",
+      yearSub: "Celoročná prevádzka",
+    },
     footer: {
-      tagline: "Luxus hôr. Pokoj detailov.",
+      tagline: "Ubytovanie 8 km od Štrbského Plesa s wellness. Pokoj detailov.",
       address: "Horská 1130/31, 059 41 Tatranská Štrba",
       rights: "Všetky práva vyhradené.",
     },
   },
   en: {
-    nav: { about: "About", rooms: "Rooms", wellness: "Wellness", services: "Services", location: "Location", reviews: "Reviews", contact: "Contact", book: "Book now", admin: "Admin" },
+    nav: { about: "About", rooms: "Rooms", wellness: "Wellness", audiences: "Stays", services: "Services", location: "Location", reviews: "Reviews", contact: "Contact", book: "Book now", admin: "Admin" },
     hero: {
-      overline: "High Tatras — Tatranská Štrba",
+      overline: "Accommodation 8 km from Štrbské Pleso with wellness",
       title1: "Quiet of the mountains.",
-      title2: "Luxury in every detail.",
-      subtitle: "Penzión Štrba *** — a year-round escape 8 km from Štrbské Pleso. 30 refined rooms, private wellness and a restaurant with a view.",
+      title2: "8 km from Štrbské Pleso.",
+      subtitle:
+        "Penzión Štrba *** — year-round accommodation 8 km from Štrbské Pleso with private wellness, restaurant and free parking. 30 rooms in the heart of the High Tatras.",
       cta: "Book now",
       ctaSecondary: "Explore the property",
+      priceTag: "from €59 / night",
+      priceTagLabel: "Stays",
+      stars: "3 stars",
+      parking: "Free parking",
+      kmTag: "8 km from Štrbské Pleso",
     },
     about: {
       overline: "About",
@@ -280,17 +327,58 @@ export const dict = {
       markCancelled: "Cancel",
       delete: "Delete",
     },
-    footer: { tagline: "Luxury of the mountains. Peace of detail.", address: "Horská 1130/31, 059 41 Tatranská Štrba", rights: "All rights reserved." },
+    audiences: {
+      overline: "Who it's for",
+      title: "Accommodation 8 km from Štrbské Pleso, tailored to you.",
+      cards: [
+        {
+          tag: "For families",
+          title: "A safe mountain stay with kids.",
+          body: "Kids corner, rooms with extra beds, table tennis, TRX, and children under 6 stay free. 8 km from Štrbské Pleso — trips, boating and aquaparks within reach.",
+          bullets: ["Children under 6 free", "Baby cot €15/night", "Kids corner & TRX", "Safe parking"],
+        },
+        {
+          tag: "For groups",
+          title: "Companies, schools, celebrations.",
+          body: "Conference room for up to 40 people, lounge, custom rates for teambuildings, ski courses and family celebrations.",
+          bullets: ["Conference room for 40", "Coffee break & catering", "Custom group rates", "Free parking"],
+        },
+        {
+          tag: "Wellness stays",
+          title: "Stay + sauna + whirlpool.",
+          body: "Private wellness from €30/hour, bubble bath, infra sauna and chromotherapy. Discounts on ski resorts and aquaparks for guests.",
+          bullets: ["Private wellness", "Half board €10/p/night", "Aquapark discounts", "Min. 2 nights"],
+        },
+      ],
+      cta: "Ask about a stay",
+    },
+    trust: {
+      stars: "3 stars",
+      starsSub: "Classified pension",
+      km: "8 km",
+      kmSub: "from Štrbské Pleso",
+      parking: "Free",
+      parkingSub: "Parking for guests",
+      year: "365 days",
+      yearSub: "Open all year",
+    },
+    footer: { tagline: "Accommodation 8 km from Štrbské Pleso with wellness. Peace of detail.", address: "Horská 1130/31, 059 41 Tatranská Štrba", rights: "All rights reserved." },
   },
   de: {
     nav: { about: "Über uns", rooms: "Zimmer", wellness: "Wellness", services: "Service", location: "Lage", reviews: "Bewertungen", contact: "Kontakt", book: "Reservieren", admin: "Admin" },
     hero: {
-      overline: "Hohe Tatra — Tatranská Štrba",
+      overline: "Unterkunft 8 km vom Štrbské Pleso mit Wellness",
       title1: "Ruhe der Berge.",
-      title2: "Luxus im Detail.",
-      subtitle: "Penzión Štrba *** — ganzjähriger Rückzug, 8 km vom Štrbské Pleso. 30 gehobene Zimmer, privates Wellness und Restaurant mit Aussicht.",
+      title2: "8 km vom Štrbské Pleso.",
+      subtitle:
+        "Penzión Štrba *** — ganzjährige Unterkunft 8 km vom Štrbské Pleso mit privatem Wellness, Restaurant und kostenlosem Parken. 30 Zimmer im Herzen der Hohen Tatra.",
       cta: "Jetzt reservieren",
       ctaSecondary: "Mehr entdecken",
+      priceTag: "ab 59 € / Nacht",
+      priceTagLabel: "Aufenthalte",
+      stars: "3 Sterne",
+      parking: "Kostenloses Parken",
+      kmTag: "8 km vom Štrbské Pleso",
     },
     about: {
       overline: "Über uns",
@@ -399,7 +487,42 @@ export const dict = {
       markCancelled: "Stornieren",
       delete: "Löschen",
     },
-    footer: { tagline: "Luxus der Berge. Ruhe im Detail.", address: "Horská 1130/31, 059 41 Tatranská Štrba", rights: "Alle Rechte vorbehalten." },
+    audiences: {
+      overline: "Für wen",
+      title: "Unterkunft 8 km vom Štrbské Pleso, maßgeschneidert.",
+      cards: [
+        {
+          tag: "Für Familien",
+          title: "Sicherer Bergaufenthalt mit Kindern.",
+          body: "Kinderecke, Zimmer mit Zustellbett, Tischtennis, TRX und Kinder bis 6 Jahre kostenlos. 8 km vom Štrbské Pleso — Ausflüge, Bootfahren und Aquaparks.",
+          bullets: ["Kinder bis 6 J. kostenlos", "Babybett 15 €/Nacht", "Kinderecke & TRX", "Sicheres Parken"],
+        },
+        {
+          tag: "Für Gruppen",
+          title: "Firmen, Schulen, Feiern.",
+          body: "Seminarraum für bis zu 40 Personen, Lounge, individuelle Preise für Teambuilding, Skikurse und Familienfeiern.",
+          bullets: ["Seminarraum 40 Pers.", "Coffee Break & Catering", "Gruppen­tarife", "Kostenloses Parken"],
+        },
+        {
+          tag: "Wellness­aufenthalte",
+          title: "Aufenthalt + Sauna + Whirlpool.",
+          body: "Privates Wellness ab 30 €/Std, Perlbad, Infra-Sauna und Farbtherapie. Rabatte für Skigebiete und Aquaparks für Gäste.",
+          bullets: ["Privates Wellness", "Halbpension 10 €/P./Nacht", "Aquapark-Rabatte", "Min. 2 Nächte"],
+        },
+      ],
+      cta: "Aufenthalt anfragen",
+    },
+    trust: {
+      stars: "3 Sterne",
+      starsSub: "Klassifizierte Pension",
+      km: "8 km",
+      kmSub: "vom Štrbské Pleso",
+      parking: "Gratis",
+      parkingSub: "Parken für Gäste",
+      year: "365 Tage",
+      yearSub: "Ganzjährig geöffnet",
+    },
+    footer: { tagline: "Unterkunft 8 km vom Štrbské Pleso mit Wellness. Ruhe im Detail.", address: "Horská 1130/31, 059 41 Tatranská Štrba", rights: "Alle Rechte vorbehalten." },
   },
 };
 

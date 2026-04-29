@@ -9,6 +9,7 @@ const links = [
   { href: "#about", key: "nav.about" },
   { href: "#rooms", key: "nav.rooms" },
   { href: "#wellness", key: "nav.wellness" },
+  { href: "#audiences", key: "nav.audiences" },
   { href: "#services", key: "nav.services" },
   { href: "#location", key: "nav.location" },
   { href: "#reviews", key: "nav.reviews" },

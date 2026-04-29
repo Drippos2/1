@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
+import TrustStrip from "@/components/TrustStrip";
 import About from "@/components/About";
 import Rooms from "@/components/Rooms";
 import Wellness from "@/components/Wellness";
+import Audiences from "@/components/Audiences";
 import Services from "@/components/Services";
 import Location from "@/components/Location";
 import Reviews from "@/components/Reviews";
@@ -31,9 +33,11 @@ export default function Home() {
     <div className="App bg-white text-slate-700 min-h-screen">
       <Navigation onBookClick={() => openBooking(null)} />
       <Hero onBookClick={() => openBooking(null)} />
+      <TrustStrip />
       <About />
       <Rooms onBookRoom={(id) => openBooking(id)} />
       <Wellness onBookClick={() => openBooking(null)} />
+      <Audiences onBookClick={() => openBooking(null)} />
       <Services />
       <Location />
       <Reviews />
