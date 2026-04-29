@@ -1,5 +1,6 @@
 import React from "react";
 import { useLang } from "@/contexts/LangContext";
+import Logo from "./Logo";
 
 export default function Footer() {
   const { tr } = useLang();
@@ -8,16 +9,8 @@ export default function Footer() {
       <div className="max-w-[1400px] mx-auto">
         <div className="grid md:grid-cols-4 gap-10 pb-12">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[color:var(--accent)] text-white flex items-center justify-center font-display text-sm font-semibold">
-                PŠ
-              </div>
-              <div>
-                <div className="font-display font-semibold text-slate-900">Penzión Štrba</div>
-                <div className="text-[10px] tracking-[0.3em] text-slate-500 mt-1">★★★ • VYSOKÉ TATRY</div>
-              </div>
-            </div>
-            <p className="mt-5 text-slate-600 max-w-md leading-relaxed">{tr("footer.tagline")}</p>
+            <Logo size={96} />
+            <p className="mt-6 text-slate-600 max-w-md leading-relaxed">{tr("footer.tagline")}</p>
           </div>
           <div>
             <div className="overline mb-4">{tr("nav.contact")}</div>

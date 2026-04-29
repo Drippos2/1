@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Lock } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLang } from "@/contexts/LangContext";
 import { formatApiError } from "@/lib/api";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import Logo from "@/components/Logo";
 
 export default function AdminLogin() {
   const { user, login, ready } = useAuth();
@@ -41,10 +41,8 @@ export default function AdminLogin() {
         data-testid="admin-login-form"
         className="w-full max-w-md surface-card p-8 md:p-10"
       >
-        <div className="w-12 h-12 rounded-xl bg-[color:var(--accent-soft)] flex items-center justify-center text-[color:var(--accent)] mb-6">
-          <Lock size={20} />
-        </div>
-        <div className="overline mb-3">PENZIÓN ŠTRBA</div>
+        <Logo size={64} className="mb-6" />
+        <div className="overline mb-3">PENZIÓN ŠTRBA — ADMIN</div>
         <h1 className="font-display text-3xl font-semibold tracking-tight">{tr("admin.login")}</h1>
         <p className="mt-2 text-slate-500 text-sm">admin@penzion-strba.sk</p>
 

@@ -7,7 +7,6 @@ const HERO_IMAGES = [
   "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/wnn6gm19_IMG_6789.jpg",
   "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/vd8gtsuh_1.jpg",
   "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/8964vn4n_2.jpg",
-  "https://customer-assets.emergentagent.com/job_mountain-escape-23/artifacts/2qjpdhxy_3.jpg",
 ];
 
 const SLIDE_MS = 3500;

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useLang } from "@/contexts/LangContext";
 import LanguageSwitcher from "./LanguageSwitcher";
+import Logo from "./Logo";
 
 const links = [
   { href: "#about", key: "nav.about" },
@@ -32,17 +33,9 @@ export default function Navigation({ onBookClick }) {
         scrolled ? "glass-nav" : "bg-transparent"
       }`}
     >
-      <div className="max-w-[1400px] mx-auto flex items-center justify-between px-6 md:px-10 h-16 md:h-20">
+      <div className="max-w-[1400px] mx-auto flex items-center justify-between px-6 md:px-10 h-20 md:h-24">
         <a href="#top" data-testid="brand-logo" className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[color:var(--accent)] text-white flex items-center justify-center font-display text-sm font-semibold">
-            PŠ
-          </div>
-          <div className="hidden sm:block">
-            <div className="font-display text-base font-semibold text-slate-900 leading-none">
-              Penzión Štrba
-            </div>
-            <div className="text-[10px] tracking-[0.3em] text-slate-500 mt-1.5">★★★ • TATRY</div>
-          </div>
+          <Logo size={64} />
         </a>
 
         <nav className="hidden lg:flex items-center gap-7 text-sm text-slate-600">

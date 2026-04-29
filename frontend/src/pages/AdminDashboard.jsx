@@ -5,6 +5,7 @@ import { LogOut, Calendar, MessageSquare, Trash2, Check, X } from "lucide-react"
 import { api, formatApiError } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLang } from "@/contexts/LangContext";
+import Logo from "@/components/Logo";
 
 const STATUS_BADGE = {
   pending: "bg-amber-50 text-amber-700 border-amber-200",
@@ -70,12 +71,9 @@ export default function AdminDashboard() {
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-[1400px] mx-auto flex items-center justify-between px-6 py-4">
           <Link to="/" className="flex items-center gap-3" data-testid="admin-home-link">
-            <div className="w-9 h-9 rounded-xl bg-[color:var(--accent)] text-white flex items-center justify-center font-display text-sm font-semibold">
-              PŠ
-            </div>
-            <div>
-              <div className="font-display font-semibold tracking-tight text-slate-900">Penzión Štrba</div>
-              <div className="text-[10px] tracking-[0.3em] text-slate-500">ADMIN</div>
+            <Logo size={40} />
+            <div className="hidden sm:block pl-3 border-l border-slate-200">
+              <div className="text-[10px] tracking-[0.3em] text-slate-500">ADMIN PANEL</div>
             </div>
           </Link>
           <div className="flex items-center gap-4 text-sm text-slate-600">
